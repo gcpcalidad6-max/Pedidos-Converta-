@@ -446,7 +446,7 @@ function render(){
             <div class="code">${p.c}</div>
             <div class="name">${esc(p.t)} <span class="brand">${esc(p.b)}</span></div>
             <div class="pres"><span>${esc(p.p)}</span>${colTag}${p.eco?'<span class="tag eco">Biodegradable</span>':""}${topSet.has(p.c)?'<span class="tag top">Más pedido</span>':""}</div>
-            <div class="spec">${[s.g,s.hoja?"hoja "+s.hoja.toLowerCase():"",s.med?s.med:"",s.rollo?("Ø "+(s.rollo["Diámetro"]||"")):""].filter(Boolean).join(" · ")} <button type="button" class="link" data-ficha="${p.c}">Ficha técnica</button></div>
+            <div class="spec">${[s.hoja?"hoja "+s.hoja.toLowerCase():"",s.med?s.med:"",s.rollo?("Ø "+(s.rollo["Diámetro"]||"")):""].filter(Boolean).join(" · ")} <button type="button" class="link" data-ficha="${p.c}">Ficha técnica</button></div>
           </div>
         </div>
         <div class="qx"><label class="qx-in"><span>Cajas</span><input type="number" min="0" step="1" inputmode="numeric" value="${q}" placeholder="0" aria-label="Cajas de ${p.c} (escriba la cantidad)" id="q-${p.c}"></label><div class="qx-b mi">${[-100,-10,-1].map(d=>`<button type="button" data-d="${d}" aria-label="Quitar ${-d} cajas de ${p.c}">−${-d}</button>`).join("")}</div><div class="qx-b pl">${[1,10,100].map(d=>`<button type="button" data-d="${d}" aria-label="Agregar ${d} cajas de ${p.c}">+${d}</button>`).join("")}</div></div>
@@ -576,8 +576,8 @@ function openFicha(c){
   $("#fd-img").src=`${IMG[p.c]}`;$("#fd-k").hidden=!p.k;if(p.k)$("#fd-img2").src=`${IMG[p.c+"-caja"]}`;$("#fd-c1").textContent=p.pc?"Paquete y caja":"Paquete";$("#fd-c2").textContent=p.kl||"Paquete y caja";
   const row=(a,b)=>b?`<tr><td>${a}</td><td>${esc(b)}</td></tr>`:"";
   let h="";
-  if(s.rollo){h+=`<div class="fd-sec">ESPECIFICACIONES DEL ROLLO</div><table class="fd-tb">${row("Gramaje",s.g)}${row("Tipo de hoja",s.hoja)}${Object.entries(s.rollo).map(([k,v])=>row(k==="Largo"?"Largo del rollo":k==="Alto"?"Ancho del rollo":k==="Peso"?"Peso del rollo":k,v)).join("")}</table>`}
-  else{h+=`<div class="fd-sec">ESPECIFICACIONES DE LA HOJA</div><table class="fd-tb">${row("Gramaje",s.g)}${row("Tipo de hoja",s.hoja)}${row("Medida (largo × alto)",s.med)}</table>`}
+  if(s.rollo){h+=`<div class="fd-sec">ESPECIFICACIONES DEL ROLLO</div><table class="fd-tb">${row("Tipo de hoja",s.hoja)}${Object.entries(s.rollo).map(([k,v])=>row(k==="Largo"?"Largo del rollo":k==="Alto"?"Ancho del rollo":k==="Peso"?"Peso del rollo":k,v)).join("")}</table>`}
+  else{h+=`<div class="fd-sec">ESPECIFICACIONES DE LA HOJA</div><table class="fd-tb">${row("Tipo de hoja",s.hoja)}${row("Medida (largo × alto)",s.med)}</table>`}
   if(s.paq)h+=`<div class="fd-sec">ESPECIFICACIONES DEL PAQUETE</div><table class="fd-tb">${row("Medidas (L × A × H)",s.paq)}</table>`;
   h+=`<div class="fd-sec">ESPECIFICACIONES DE${s.empaque==="Colchón"?"L COLCHÓN":" LA CAJA"}</div><table class="fd-tb">${row("Contenido",p.p)}${row("Medidas (L × A × H)",s.caja)}${row("Peso",s.peso)}${row("Estiba máxima",s.estiba?s.estiba+" camas":"")}${row("Fibra",s.fib)}</table>`;
   $("#fd-specs").innerHTML=h;
